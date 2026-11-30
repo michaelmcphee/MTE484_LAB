@@ -2,7 +2,7 @@ clear;
 port = "COM3";
 baudrate = 115200;
 filename = "data/serial_data_system.csv";
-duration = 90;  % recording time (s), 3 periods
+duration = 120;  % recording time (s), 4 periods
 
 s = serialport(port, baudrate);
 flush(s);
