@@ -23,7 +23,8 @@ const float STICTION_CW  = -0.05f;
 const float STICTION_CCW =  0.40f;
 
 // Ball stiction offset on the gear angle (Lab 3e)
-const float STICTION_BEAM = 0.1f;   // rad
+const float STICTION_BEAM_LOW  = 0.08f;   // rad, at the 0.10 m level
+const float STICTION_BEAM_HIGH = 0.10f;   // rad, at the 0.25 m level
 
 // Ball position reference (m)
 const float Y_LOW  = 0.10f;

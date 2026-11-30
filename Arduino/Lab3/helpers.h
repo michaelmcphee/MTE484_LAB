@@ -60,9 +60,11 @@ static float readBallPosition() {
 
 // Constant beam angle offset toward the setpoint, off inside the band
 static float stictionOffset(float y_ref, double e) {
-  float band = (y_ref < 0.175f) ? 0.004f : 0.007f;   // m
+  bool low = (y_ref < 0.175f);
+  float band = low ? 0.004f : 0.007f;   // m
+  float amp  = low ? STICTION_BEAM_LOW : STICTION_BEAM_HIGH;
   if (fabs(e) <= band) return 0.0f;
-  return (e > 0.0) ? -STICTION_BEAM : STICTION_BEAM;
+  return (e > 0.0) ? -amp : amp;
 }
 
 // Outer controller D2(z) plus ball stiction offset.
