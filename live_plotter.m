@@ -10,8 +10,8 @@ sampleRate = 200;     % expected samples per second (5 ms log interval), used to
 %% Assessment levels (3(e) and demo)
 ss_lo  = [0.094 0.106];   % steady-state band at the 0.10 m level
 ss_hi  = [0.240 0.260];   % steady-state band at the 0.25 m level
-% os_hi  = 0.320;           % overshoot limit, rising step
-% os_lo  = 0.032;           % overshoot limit, falling step
+os_hi  = 0.320;           % overshoot limit, rising step
+os_lo  = 0.032;           % overshoot limit, falling step
 % ts_max = 8.5;             % settling time limit (s)
 edgeStep = 0.07;          % change in y_ref (m) that counts as a reference edge
 yMid   = 0.175;           % y_ref above this value is the high level
@@ -26,16 +26,16 @@ hBand = patch(ax, [xl(1) xl(2) xl(2) xl(1)], [ss_hi(1) ss_hi(1) ss_hi(2) ss_hi(2
 patch(ax, [xl(1) xl(2) xl(2) xl(1)], [ss_lo(1) ss_lo(1) ss_lo(2) ss_lo(2)], ...
       [0 0.8 0], 'FaceAlpha', 0.15, 'EdgeColor', 'g', 'LineStyle', '--', ...
       'HandleVisibility', 'off');
-% hOS = plot(ax, xl, [os_hi os_hi], 'r:', 'LineWidth', 1.2);
-% plot(ax, xl, [os_lo os_lo], 'r:', 'LineWidth', 1.2, 'HandleVisibility', 'off');
+hOS = plot(ax, xl, [os_hi os_hi], 'r:', 'LineWidth', 1.2);
+plot(ax, xl, [os_lo os_lo], 'r:', 'LineWidth', 1.2, 'HandleVisibility', 'off');
 % hTs  = plot(ax, nan, nan, 'm:', 'LineWidth', 1.2);   % legend entry for settling deadlines
 hRef = plot(ax, nan, nan, 'k--', 'LineWidth', 1.2);
 hY   = plot(ax, nan, nan, 'b',   'LineWidth', 1.2);
 
 ylim(ax, [0 0.35]);  xlim(ax, [0 bufferSec]);
 xlabel(ax, 'Time (s)');  ylabel(ax, 'Ball Position (m)');
-legend(ax, [hRef hY hBand], 'y_{ref}', 'y', '3(e) steady-state band', ...
-       'Location', 'northwest');
+legend(ax, [hRef hY hBand hOS], 'y_{ref}', 'y', '3(e) steady-state band', ...
+       'Overshoot limit', 'Location', 'northwest');
 
 %% Serial setup
 s = serialport(port, baudrate);
